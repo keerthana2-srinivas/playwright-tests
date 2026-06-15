@@ -4,7 +4,6 @@ import { AdminPage } from "../Pages/AdminPages";
 import { testData } from "../utils/TestData";
 
 
-
 test.only("Login", {
     tag: ["@TC_001", "@smoke"]
 }, async ({ loginPage, adminPage, loginData }) => {
@@ -14,7 +13,7 @@ test.only("Login", {
     console.log("browser", user.Browser);
 
     if (user.Browser.toLowerCase() !== test.info().project.name.toLowerCase()) {
-        test.skip();
+        test.skip()
     }
 
     await loginPage.login(
